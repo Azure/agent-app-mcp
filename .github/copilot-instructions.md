@@ -1,7 +1,7 @@
 # Agent application MCP engineering core
 
 Read `AGENTS.md` and every scoped instruction that applies before editing.
-The `.github/agents/` and `.github/skills/` assets guide repository
+The `.github/skills/` and `.github/instructions/` assets guide repository
 engineering; they are distinct from runtime MCP tools, resources, and prompts
 under `src/`.
 

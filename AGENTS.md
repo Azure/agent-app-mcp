@@ -48,12 +48,11 @@ the MCP container into infrastructure provisioned by the platform repository.
 - `azure.yaml`: `azd` hook wiring for deployment only.
 - `pyproject.toml` and `uv.lock`: Python and dependency source of truth.
 - `VERSION` and `CHANGELOG.md`: component release version and history.
-- `.github/agents/`: GitHub Copilot engineering roles.
 - `.github/skills/`: reusable engineering procedures.
 - `.github/instructions/`: path-scoped implementation rules.
 
 Do not put runtime MCP tools, resources, or prompts under `.github/`. Do not
-put Copilot engineering agents or skills under `src/`.
+put Copilot engineering skills under `src/`.
 
 ## How to work
 

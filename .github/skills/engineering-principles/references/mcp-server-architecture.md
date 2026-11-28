@@ -16,7 +16,7 @@ Preserve these boundaries:
 - `scripts/` and `azure.yaml` deploy the component.
 - Infrastructure provisioning and the platform component manifest belong to
   `Azure/GPT-RAG`.
-- `.github/agents/` and `.github/skills/` are engineering-time Copilot assets,
+- `.github/skills/` and `.github/instructions/` are engineering-time Copilot assets,
   not runtime MCP capabilities.
 
 ## Design questions

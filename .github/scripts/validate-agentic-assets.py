@@ -229,7 +229,6 @@ def main() -> int:
     validate_required_files(errors)
     validate_managed_links(errors)
     groups = (
-        (ROOT / ".github" / "agents", "*.agent.md", "agent"),
         (ROOT / ".github" / "skills", "*/SKILL.md", "skill"),
         (ROOT / ".github" / "instructions", "*.instructions.md", "instruction"),
     )

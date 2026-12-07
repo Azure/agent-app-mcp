@@ -16,6 +16,12 @@
 - Redirect issue reports to Agent Landing Zone and consolidate triage paths,
   removing redundant custom agents (#110, #111, #115).
 
+## [v2.0.6] - 2026-11-27
+
+### Changed
+- Clarify the toolset lifespan protocol and clean up test imports without
+  changing MCP tool contracts.
+
 ## [v2.0.5] - 2026-11-26
 
 ### Fixed

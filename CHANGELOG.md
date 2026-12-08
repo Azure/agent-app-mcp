@@ -1,7 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
 ## [v2.0.7] - 2026-12-07
 
 ### Added

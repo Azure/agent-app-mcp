@@ -2,8 +2,25 @@
 
 ## [Unreleased]
 
-- **Shared engineering workflow.** Link contributors to the central process
-  and apply `spec-driven` when issue triage recommends the higher-risk path.
+### Changed
+
+- **Copilot issue references.** Include verified issue references in agent-created
+  pull request descriptions when issues are associated with the work, without
+  requiring issues or adding blocking checks for contributors.
+
+## [v2.0.7] - 2026-12-07
+
+### Added
+- Add issue-triage automation and shared engineering workflow guidance (#105,
+  #116).
+
+### Changed
+- Update runtime dependencies `aiohttp` 3.14.5, `azure-appconfiguration`
+  1.10.0, `azure-keyvault-secrets` 4.12.0, `sqlglot` 30.38.0 and `sqlparse`
+  0.6.1 (#94, #95, #96, #97, #98).
+- Update the issue-triage workflow setup action to 1.4.1 (#117).
+- Redirect issue reports to Agent Landing Zone and consolidate triage paths,
+  removing redundant custom agents (#110, #111, #115).
 
 ## [v2.0.6] - 2026-11-27
 

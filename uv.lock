@@ -41,7 +41,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = "==3.14.5" },
-    { name = "azure-appconfiguration", specifier = "==1.10.0" },
+    { name = "azure-appconfiguration", specifier = "==1.10.1" },
     { name = "azure-cosmos", specifier = "==4.14.0" },
     { name = "azure-identity", specifier = "==1.27.0" },
     { name = "azure-keyvault-secrets", specifier = "==4.12.0" },
@@ -258,16 +258,16 @@ wheels = [
 
 [[package]]
 name = "azure-appconfiguration"
-version = "1.10.0"
+version = "1.10.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "azure-core" },
     { name = "isodate" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/95/a8f5a6d2db7d173e4f51f2af2e29cad98118a5b134273acc87794d2185e9/azure_appconfiguration-1.10.0.tar.gz", hash = "sha256:63e2d8e2463cfd405bc5a4dad876c01e9bfbdf4dc3f6ee8eec79d665153899d1", size = 142414, upload-time = "2026-10-09T00:18:23.934Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/33/c7/620ef0ee34c7eb688bf3c17105be9ee27134e7d3b54fa933241287ce50bb/azure_appconfiguration-1.10.1.tar.gz", hash = "sha256:59378992b67fae869d55b3853c20b7024592f00d2049fee850e695ff4764e67d", size = 142612, upload-time = "2026-11-30T21:23:22.619Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/4a/d971d92a642821f598112e62e9f58f87c27e36fce706b26393e8c027ebc6/azure_appconfiguration-1.10.0-py3-none-any.whl", hash = "sha256:10535c40b7279f13b26c856abed52c4d0136587e0dd6bdbd812bea061dcddd28", size = 118476, upload-time = "2026-10-09T00:18:25.616Z" },
+    { url = "https://files.pythonhosted.org/packages/33/dc/3f9661dd25e6e0a845e59c83c40a5b4ca11933c33fc0469012aad698ac06/azure_appconfiguration-1.10.1-py3-none-any.whl", hash = "sha256:32c9d4d397f00dc23bbabe528b7b80b8c1d7e33bac8968c27b421be918f345de", size = 118559, upload-time = "2026-11-30T21:23:24.145Z" },
 ]
 
 [[package]]

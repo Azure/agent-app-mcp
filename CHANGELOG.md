@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Optional native Azure AI Gateway model route.** When Agent Landing Zone
+  publishes `AI_GATEWAY_ENABLED=true` and a verified `AI_GATEWAY_ENDPOINT`,
+  NL2SQL chat and embedding calls use the Gateway OpenAI v1 path with the
+  `https://ai.gateway.azure.com/.default` audience and never fall back to the
+  direct Foundry endpoint. The direct route remains the default.
+
 ### Changed
 
 - **Copilot issue references.** Include verified issue references in agent-created

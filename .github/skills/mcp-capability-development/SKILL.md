@@ -23,8 +23,9 @@ description: Designs and implements safe GPT-RAG MCP tools, resources, prompts, 
 9. Restore with `uv sync`, check import or startup behavior, exercise the
    capability with the MCP Inspector, and run orchestrator end to end when the
    integration contract changes.
-10. Update this repository's documentation and the GPT-RAG docs branch when
-    users or operators observe the change.
+10. Update this repository's documentation and the central pages in
+    `Azure/AI-Landing-Zones` on `main` when users or operators observe the
+    change.
 
 Never place this runtime capability under `.github/`; that directory contains
 engineering-time Copilot assets only.

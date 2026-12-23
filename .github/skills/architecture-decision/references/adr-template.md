@@ -60,7 +60,7 @@ fitness functions.]
 
 ## Documentation impact
 
-[Files in this repository and pages on the `Azure/GPT-RAG` docs branch.]
+[Files in this repository and pages in `Azure/AI-Landing-Zones` on `main`.]
 
 ## Review trigger
 

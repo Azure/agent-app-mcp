@@ -7,15 +7,26 @@ from openai import AsyncOpenAI
 
 from .contracts import NL2SQLError
 
+DIRECT_SCOPE = "https://cognitiveservices.azure.com/.default"
+GATEWAY_SCOPE = "https://ai.gateway.azure.com/.default"
+GATEWAY_MODEL_PATH = "/default/models/openai/v1/"
+
+
+def model_route(settings):
+    """Return the base URL and token scope; a Gateway route never falls back to direct."""
+    if settings.AI_GATEWAY_ENABLED:
+        return str(settings.AI_GATEWAY_ENDPOINT).rstrip("/") + GATEWAY_MODEL_PATH, GATEWAY_SCOPE
+    return str(settings.AI_FOUNDRY_OPENAI_ENDPOINT).rstrip("/") + "/openai/v1/", DIRECT_SCOPE
+
 
 class Models:
     def __init__(self, settings, credential):
         self.settings = settings
+        base_url, scope = model_route(settings)
+        # The Gateway publishes each deployment as a model alias of the same name.
         self.client = AsyncOpenAI(
-            base_url=str(settings.AI_FOUNDRY_OPENAI_ENDPOINT).rstrip("/") + "/openai/v1/",
-            api_key=get_bearer_token_provider(
-                credential, "https://cognitiveservices.azure.com/.default"
-            ),
+            base_url=base_url,
+            api_key=get_bearer_token_provider(credential, scope),
             timeout=25,
             max_retries=0,
         )

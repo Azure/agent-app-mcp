@@ -40,5 +40,5 @@ duplicated knowledge of configuration keys.
 - Read component deployment behavior from `azure.yaml`, `Dockerfile`, and
   `scripts/`.
 - Read umbrella infrastructure and component pins from `Azure/GPT-RAG`.
-- Read service documentation from this repository and umbrella documentation
-  from the `docs` branch of `Azure/GPT-RAG`.
+- Read service documentation from this repository and product documentation
+  from `main` of `Azure/AI-Landing-Zones` (`docs/agent-landing-zone/`).

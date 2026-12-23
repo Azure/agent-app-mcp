@@ -1,0 +1,72 @@
+name: Generate v2.1.0 lock artifact
+
+on:
+  push:
+    branches: [automation/lockgen-2.1.0]
+
+permissions:
+  contents: read
+
+jobs:
+  generate-lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RELEASE_INPUT_SHA: bbc2855b30fc5c1fd2c94553292d2d544b4c6191
+      RELEASE_VERSION: 2.1.0
+      UV_HTTP_RETRIES: 2
+      UV_HTTP_TIMEOUT: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify the release input and install pinned uv
+        run: |
+          test "$(git rev-parse HEAD^)" = "$RELEASE_INPUT_SHA"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = ".github/workflows/lockgen-2.1.0-linux.yml"
+          test "$(cat VERSION)" = "$RELEASE_VERSION"
+          python3.12 -m venv .ci-tools
+          .ci-tools/bin/python -m pip install --disable-pip-version-check --index-url https://pypi.org/simple uv==0.10.12
+
+      - name: Generate the lock against public PyPI and verify the version-only change
+        run: |
+          .ci-tools/bin/uv lock --python 3.12 --default-index https://pypi.org/simple --native-tls
+          .ci-tools/bin/uv lock --check --python 3.12 --default-index https://pypi.org/simple --native-tls
+          test "$(git diff --name-only)" = "uv.lock"
+          python3.12 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import tomllib
+          from pathlib import Path
+
+          expected = os.environ["RELEASE_VERSION"]
+          project_bytes = Path("pyproject.toml").read_bytes()
+          lock_bytes = Path("uv.lock").read_bytes()
+          original = tomllib.loads(subprocess.check_output(["git", "show", "HEAD:uv.lock"], text=True))
+          current = tomllib.loads(lock_bytes.decode())
+          old_root, = (p for p in original["package"] if p["name"] == "agent-app-mcp")
+          old_root["version"] = expected
+          if tomllib.loads(project_bytes.decode())["project"]["version"] != expected or current != original:
+              raise SystemExit("Expected only the MCP project version to change in the lock")
+          evidence = {
+              "input_sha": os.environ["RELEASE_INPUT_SHA"],
+              "workflow_sha": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "version": expected,
+              "pyproject_sha256": hashlib.sha256(project_bytes).hexdigest(),
+              "lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
+          }
+          Path("lock-generation-metadata.json").write_text(json.dumps(evidence) + "\n", encoding="utf-8")
+          PY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mcp-v2.1.0-uv-lock-${{ github.run_id }}
+          path: |
+            uv.lock
+            lock-generation-metadata.json
+          if-no-files-found: error
